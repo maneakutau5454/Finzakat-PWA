@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinZakat Premium PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FinZakat">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+    <header class="navbar">
+        <div class="nav-container">
+            <h1 class="logo" onclick="navigateTo('calc-view')"><i class="fa-solid fa-wallet text-financial"></i> Fin<span class="text-zakat">Zakat</span></h1>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon" title="Ubah Tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="nav-history" class="btn-icon" onclick="navigateTo('history-view')" title="Riwayat Aktivitas">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </button>
+                <button id="nav-favorite" class="btn-icon" onclick="navigateTo('favorite-view')" title="Hitungan Favorit">
+                    <i class="fa-solid fa-star"></i>
+                </button>
+                <button id="pwa-install-btn" class="btn-install hidden">
+                    <i class="fa-solid fa-download"></i> Install
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <div id="calc-view" class="view-section">
+            
+            <div class="mode-switcher-container">
+                <div class="mode-switcher">
+                    <button id="tab-financial" class="switch-btn active" onclick="switchMode('financial')">
+                        <i class="fa-solid fa-chart-line"></i> Finansial
+                    </button>
+                    <button id="tab-zakat" class="switch-btn" onclick="switchMode('zakat')">
+                        <i class="fa-solid fa-mosque"></i> Zakat Maal
+                    </button>
+                    <button id="tab-fitrah" class="switch-btn" onclick="switchMode('fitrah')">
+                        <i class="fa-solid fa-wheat-awn"></i> Fitrah
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-container">
+                
+                <div id="form-financial" class="calc-form">
+                    <h2 class="section-title"><i class="fa-solid fa-calculator text-financial"></i> Kalkulator Diskon & Pajak</h2>
+                    <p class="section-desc">Hitung total belanjaan Anda dengan pemisah titik otomatis pada nominal rupiah.</p>
+                    
+                    <div class="input-group">
+                        <label for="fin-amount">Harga Asal (Rp)</label>
+                        <input type="text" id="fin-amount" placeholder="Contoh: 3.000.000" oninput="formatRupiahInput(this)">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="fin-discount">Diskon (%)</label>
+                            <input type="number" id="fin-discount" placeholder="0" min="0" max="100">
+                        </div>
+                        <div class="input-group">
+                            <label for="fin-tax">Pajak (%)</label>
+                            <input type="number" id="fin-tax" placeholder="0" min="0" max="100">
+                        </div>
+                    </div>
+                    <button class="btn btn-financial" onclick="hitungFinansial()">
+                        <i class="fa-solid fa-percent"></i> Hitung Finansial
+                    </button>
+                </div>
+
+                <div id="form-zakat" class="calc-form hidden">
+                    <div class="islamic-pattern-bg"></div>
+                    <h2 class="section-title"><i class="fa-solid fa-hands-holding-child text-zakat"></i> Kalkulator Zakat Maal</h2>
+                    <p class="section-desc">Hitung kewajiban zakat harta simpanan Anda emas/perak/tabungan.</p>
+                    
+                    <div class="input-group">
+                        <label for="zak-harta">Total Harta Simpanan (Rp)</label>
+                        <input type="text" id="zak-harta" placeholder="Contoh: 100.000.000" oninput="formatRupiahInput(this)">
+                    </div>
+                    <div class="input-group">
+                        <label for="zak-emas">Harga Emas Saat Ini (Rp/Gram)</label>
+                        <input type="text" id="zak-emas" value="1.400.000" oninput="formatRupiahInput(this)">
+                        <small class="input-help">*Standar Nisab setara dengan 85 Gram Emas</small>
+                    </div>
+                    <button class="btn btn-zakat" onclick="hitungZakat()">
+                        <i class="fa-solid fa-heart-circle-check"></i> Hitung Zakat Maal
+                    </button>
+                </div>
+
+                <div id="form-fitrah" class="calc-form hidden">
+                    <div class="islamic-pattern-bg"></div>
+                    <h2 class="section-title"><i class="fa-solid fa-wheat-awn text-zakat"></i> Kalkulator Zakat Fitrah</h2>
+                    <p class="section-desc">Hitung kewajiban zakat fitrah untuk keluarga dalam satuan makanan pokok atau uang equivalents.</p>
+                    
+                    <div class="input-group">
+                        <label for="fit-jiwa">Jumlah Anggota Keluarga (Jiwa)</label>
+                        <input type="number" id="fit-jiwa" placeholder="Contoh: 4" min="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="fit-beras">Harga Beras / Makanan Pokok Pilihan (Rp/Kg)</label>
+                        <input type="text" id="fit-beras" placeholder="Contoh: 15.000" oninput="formatRupiahInput(this)">
+                        <small class="input-help">*Standar Zakat Fitrah per jiwa adalah 2,5 Kg atau 3,5 Liter beras</small>
+                    </div>
+                    <button class="btn btn-zakat" onclick="hitungZakatFitrah()">
+                        <i class="fa-solid fa-scale-balanced"></i> Hitung Zakat Fitrah
+                    </button>
+                </div>
+
+                <div id="result-box" class="result-card hidden">
+                    <h3><i class="fa-solid fa-square-poll-horizontal"></i> Hasil Perhitungan Terakhir</h3>
+                    <hr>
+                    <div id="result-content">
+                        </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="history-view" class="view-section hidden">
+            <div class="view-header">
+                <button class="btn-back" onclick="navigateTo('calc-view')"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+                <h2>Riwayat Aktivitas</h2>
+            </div>
+            
+            <div class="history-tab-box">
+                <button id="hist-tab-financial" class="hist-tab-btn active" onclick="switchHistoryTab('financial')">Riwayat Finansial</button>
+                <button id="hist-tab-zakat" class="hist-tab-btn" onclick="switchHistoryTab('zakat')">Riwayat Zakat</button>
+            </div>
+
+            <div class="history-list-wrapper">
+                <div id="history-list-financial" class="history-list"></div>
+                <div id="history-list-zakat" class="history-list hidden"></div>
+            </div>
+        </div>
+
+        <div id="favorite-view" class="view-section hidden">
+            <div class="view-header">
+                <button class="btn-back" onclick="navigateTo('calc-view')"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+                <h2>Hitungan Favorit Anda</h2>
+            </div>
+            
+            <div class="history-tab-box">
+                <button id="fav-tab-financial" class="hist-tab-btn active" onclick="switchFavoriteTab('financial')">Favorit Finansial</button>
+                <button id="fav-tab-zakat" class="hist-tab-btn" onclick="switchFavoriteTab('zakat')">Favorit Zakat</button>
+            </div>
+
+            <div class="history-list-wrapper">
+                <div id="favorite-list-financial" class="history-list"></div>
+                <div id="favorite-list-zakat" class="history-list hidden"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 FinZakat Pro. App Status: <span id="online-status" class="status-online">Online</span></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
